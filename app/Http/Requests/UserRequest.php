@@ -21,13 +21,15 @@ class UserRequest extends FormRequest
     public function rules()
     {
         $store =  [
-            'name' => 'required|string|min:6|max:150',
+            // Name can be any string without strict validation
+            'name' => 'required|string|max:150',
             'password' => 'nullable|string|min:3|max:50',
             'user_type' => 'required',
             'gender' => 'required|string',
             'phone' => 'sometimes|nullable|string|min:6|max:20',
             'email' => 'sometimes|nullable|email|max:100|unique:users',
-            'username' => 'sometimes|nullable|alpha_dash|min:8|max:100|unique:users',
+            // Username is optional - no strict alpha_dash validation
+            'username' => 'sometimes|nullable|min:3|max:100|unique:users',
             'photo' => 'sometimes|nullable|image|mimes:jpeg,gif,png,jpg|max:2048',
             'address' => 'required|string|min:6|max:120',
             'state_id' => 'required',
@@ -35,7 +37,8 @@ class UserRequest extends FormRequest
             'nal_id' => 'required',
         ];
         $update =  [
-            'name' => 'required|string|min:6|max:150',
+            // Name can be any string without strict validation
+            'name' => 'required|string|max:150',
             'gender' => 'required|string',
             'phone' => 'sometimes|nullable|string|min:6|max:20',
             'phone2' => 'sometimes|nullable|string|min:6|max:20',
@@ -65,7 +68,10 @@ class UserRequest extends FormRequest
         if($this->method() === 'POST'){
             $input = $this->all();
 
-            $input['user_type'] = Qs::decodeHash($input['user_type']);
+            // Safely check if user_type exists before decoding
+            if(isset($input['user_type']) && !empty($input['user_type'])){
+                $input['user_type'] = Qs::decodeHash($input['user_type']);
+            }
 
             $this->getInputSource()->replace($input);
 

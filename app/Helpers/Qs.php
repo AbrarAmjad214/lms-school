@@ -242,57 +242,73 @@ class Qs
         $dataFile['size'] = self::formatBytes($file->getSize());
         return $dataFile;
     }
-
+// Generate a unique 7-character user code
     public static function generateUserCode()
     {
         return substr(uniqid(mt_rand()), -7, 7);
     }
 
+    // Format bytes into human-readable form
     public static function formatBytes($size, $precision = 2)
     {
+        if ($size <= 0) return '0 B';
         $base = log($size, 1024);
-        $suffixes = array('B', 'KB', 'MB', 'GB', 'TB');
-
-        return round(pow(1024, $base - floor($base)), $precision) .' '. $suffixes[floor($base)];
+        $suffixes = ['B', 'KB', 'MB', 'GB', 'TB'];
+        return round(pow(1024, $base - floor($base)), $precision) . ' ' . $suffixes[floor($base)];
     }
 
-    public static function getSetting($type)
+    // Get a system setting safely
+    public static function getSetting($key)
     {
-        return Setting::where('type', $type)->first()->description;
+        $setting = Setting::where('type', $key)->first();
+        return $setting->description ?? '';  // safe fallback
     }
 
+    // Get current session
     public static function getCurrentSession()
     {
         return self::getSetting('current_session');
     }
 
+    // Get next session
     public static function getNextSession()
     {
-        $oy = self::getCurrentSession();
-        $old_yr = explode('-', $oy);
-        return ++$old_yr[0].'-'.++$old_yr[1];
+        $current = self::getCurrentSession();
+        if (!$current) return '';  // fallback if not set
+
+        $parts = explode('-', $current);
+        if (count($parts) !== 2) return '';  // invalid format
+
+        return ($parts[0] + 1) . '-' . ($parts[1] + 1);
     }
 
+    // Get system name
     public static function getSystemName()
     {
         return self::getSetting('system_name');
     }
 
+    // Find children of a parent
     public static function findMyChildren($parent_id)
     {
-        return StudentRecord::where('my_parent_id', $parent_id)->with(['user', 'my_class'])->get();
+        return StudentRecord::where('my_parent_id', $parent_id)
+            ->with(['user', 'my_class'])
+            ->get();
     }
 
+    // Find subjects taught by a teacher
     public static function findTeacherSubjects($teacher_id)
     {
-        return Subject::where('teacher_id', $teacher_id)->with('my_class')->get();
+        return Subject::where('teacher_id', $teacher_id)
+            ->with('my_class')
+            ->get();
     }
 
+    // Find a student record by user ID
     public static function findStudentRecord($user_id)
     {
         return StudentRecord::where('user_id', $user_id)->first();
     }
-
     public static function getMarkType($class_type)
     {
        switch($class_type){

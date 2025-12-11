@@ -35,16 +35,28 @@ class User extends Authenticatable
         'password', 'remember_token',
     ];
 
+    /**
+     * Relationship: A User can have one StudentRecord
+     * @return HasOne
+     */
     public function student_record()
     {
         return $this->hasOne(StudentRecord::class);
     }
-
+    
+    /**
+     * Relationship: A User belongs to one LGA (Local Government Area)
+     * @return BelongsTo - Relationship to Lga model
+     */
     public function lga()
     {
         return $this->belongsTo(Lga::class);
     }
 
+    /**
+     * Relationship: A User belongs to one State
+     * @return BelongsTo - Relationship to State model
+     */
     public function state()
     {
         return $this->belongsTo(State::class);
@@ -64,4 +76,5 @@ class User extends Authenticatable
     {
         return $this->hasMany(StaffRecord::class);
     }
+    
 }

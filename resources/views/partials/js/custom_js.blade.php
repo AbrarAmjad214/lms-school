@@ -9,7 +9,7 @@
             dataType: 'json',
             url: url,
             success: function (resp) {
-                //console.log(resp);
+                console.log('LGA Response:', resp);
                 lga.empty();
                 $.each(resp, function (i, data) {
                     lga.append($('<option>', {
@@ -17,7 +17,11 @@
                         text: data.name
                     }));
                 });
-
+            },
+            error: function (xhr, status, error) {
+                console.error('LGA Error:', error);
+                console.error('Response:', xhr.responseText);
+                alert('LGA data load nahi hua. Console check kro.');
             }
         })
     }

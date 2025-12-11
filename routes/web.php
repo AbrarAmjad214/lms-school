@@ -144,6 +144,10 @@ Route::group(['middleware' => 'auth'], function () {
         Route::resource('exams', 'ExamController');
         Route::resource('dorms', 'DormController');
         Route::resource('payments', 'PaymentController');
+        Route::resource('books', 'BookController');
+        
+        // Re-extract questions from book
+        Route::post('books/{book}/re_extract', 'BookController@reExtractQuestions')->name('books.re_extract');
 
     });
 
@@ -152,7 +156,30 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('get_lga/{state_id}', 'AjaxController@get_lga')->name('get_lga');
         Route::get('get_class_sections/{class_id}', 'AjaxController@get_class_sections')->name('get_class_sections');
         Route::get('get_class_subjects/{class_id}', 'AjaxController@get_class_subjects')->name('get_class_subjects');
+        Route::get('get_chapters', 'AjaxController@get_chapters')->name('get_chapters');
     });
+
+    /************************ PAPERS ****************************/
+    Route::group(['prefix' => 'papers'], function() {
+        Route::get('/', 'PaperController@index')->name('papers.index');
+        Route::get('create', 'PaperController@create')->name('papers.create');
+        Route::post('/', 'PaperController@store')->name('papers.store');
+        Route::get('{paper}/edit', 'PaperController@edit')->name('papers.edit');
+        Route::put('{paper}', 'PaperController@update')->name('papers.update');
+        Route::get('{paper}/view', 'PaperController@view')->name('papers.view');
+        Route::post('{paper}/add_question', 'PaperController@addQuestion')->name('papers.add_question');
+        Route::delete('question/{question}', 'PaperController@deleteQuestion')->name('papers.delete_question');
+        Route::get('{paper}/publish', 'PaperController@publish')->name('papers.publish');
+        Route::delete('{paper}', 'PaperController@destroy')->name('papers.destroy');
+    });
+
+    /************************ CHAPTERS ****************************/
+    Route::group(['namespace' => 'SupportTeam', 'prefix' => 'chapters'], function() {
+        Route::get('/', 'ChapterController@index')->name('chapters.index');
+        Route::get('import_questions', 'ChapterController@import_questions_form')->name('chapters.import_questions_form');
+        Route::post('import_questions', 'ChapterController@import_questions_store')->name('chapters.import_questions_store');
+    });
+    
 
 });
 

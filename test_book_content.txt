@@ -1,0 +1,14 @@
+Chapter 1: Introduction to Algebra
+Q1: What is algebra?
+Q2: Explain the importance of algebraic equations
+Q3: Define variables and constants
+
+Chapter 2: Linear Equations
+Q1: What is a linear equation?
+Q2: Solve the equation 2x + 5 = 13
+Q3: How do you solve linear equations with two variables?
+
+Chapter 3: Quadratic Equations
+Q1: What is a quadratic equation?
+Q2: Solve x² - 5x + 6 = 0
+Q3: Describe the different methods to solve quadratic equations

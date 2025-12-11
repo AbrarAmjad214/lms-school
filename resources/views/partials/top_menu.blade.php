@@ -41,7 +41,12 @@
                 </a>
 
                 <div class="dropdown-menu dropdown-menu-right">
-                    <a href="{{ Qs::userIsStudent() ? route('students.show', Qs::hash(Qs::findStudentRecord(Auth::user()->id)->id)) : route('users.show', Qs::hash(Auth::user()->id)) }}" class="dropdown-item"><i class="icon-user-plus"></i> My profile</a>
+                    {{-- Safe check for student record before accessing --}}
+                    @if(Qs::userIsStudent() && Qs::findStudentRecord(Auth::user()->id))
+                        <a href="{{ route('students.show', Qs::hash(Qs::findStudentRecord(Auth::user()->id)->id)) }}" class="dropdown-item"><i class="icon-user-plus"></i> My profile</a>
+                    @else
+                        <a href="{{ route('users.show', Qs::hash(Auth::user()->id)) }}" class="dropdown-item"><i class="icon-user-plus"></i> My profile</a>
+                    @endif
                     <div class="dropdown-divider"></div>
                     <a href="{{ route('my_account') }}" class="dropdown-item"><i class="icon-cog5"></i> Account settings</a>
                     <a href="{{ route('logout') }}" onclick="event.preventDefault();

@@ -52,6 +52,12 @@
                                 <button type="submit" class="btn btn-primary btn-block">Sign in <i class="icon-circle-right2 ml-2"></i></button>
                             </div>
 
+                            <!-- Register Link -->
+                            <div class="form-group text-center border-top pt-3 mt-3">
+                                <span class="text-muted">Don't have an account?</span>
+                                <a href="{{ route('register') }}" class="font-weight-600 text-primary">Create one now</a>
+                            </div>
+
                            {{-- <div class="form-group">
                                 <a href="#" class="btn btn-light btn-block"><i class="icon-home"></i> Back to Home</a>
                             </div>--}}
